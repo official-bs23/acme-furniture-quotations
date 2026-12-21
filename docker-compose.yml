@@ -32,7 +32,7 @@ services:
       SEED_USER_PASSWORD: ${SEED_USER_PASSWORD:-demo-password-1}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
     ports:
-      - '3000:3000'
+      - '${API_HOST_PORT:-3000}:3000'
     healthcheck:
       test: ['CMD-SHELL', 'wget -q -O /dev/null http://127.0.0.1:3000/api/v1/health']
       interval: 10s
@@ -45,7 +45,7 @@ services:
       api:
         condition: service_healthy
     ports:
-      - '8080:8080'
+      - '${WEB_HOST_PORT:-8080}:8080'
     healthcheck:
       test: ['CMD-SHELL', 'wget -q -O /dev/null http://127.0.0.1:8080/']
       interval: 10s

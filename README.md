@@ -28,6 +28,7 @@ This starts PostgreSQL, the API and the screens, applies the migrations and load
 
 - Screens: http://localhost:8080
 - API: http://localhost:3000, with Swagger UI at http://localhost:3000/api/docs
+- If port 3000 or 8080 is already in use, pick others, for example `API_HOST_PORT=3001 WEB_HOST_PORT=8081 docker compose up --build`.
 - Sign in as the sales director `nusrat@acme-furniture.example` or a salesperson `tanvir@acme-furniture.example` (also `rina@` and `karim@`). The demo password is `demo-password-1` (the `SEED_USER_PASSWORD` default).
 
 To reload the demo data with today's dates, run `docker compose down -v` first.
