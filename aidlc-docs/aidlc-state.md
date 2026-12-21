@@ -4,7 +4,7 @@
 - **Project**: Quotations (CRM module, project-3) for Acme Furniture
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-21T12:10:00Z
-- **Current Stage**: INCEPTION - User Stories (planning questions issued; awaiting answers and plan approval)
+- **Current Stage**: INCEPTION - User Stories (stories generated; awaiting approval)
 
 ## Workspace State
 - **Existing Code**: No (only the starter, AI-DLC rules in `.aidlc/` and BMAD tooling in `_bmad/`)
@@ -28,7 +28,7 @@
 - [x] Workspace Detection
 - [ ] Reverse Engineering (skipped: greenfield)
 - [x] Requirements Analysis (approved 2026-12-21)
-- [ ] User Stories (in progress: story generation plan issued)
+- [ ] User Stories (plan approved; personas, epics, stories, QA checkpoints generated; awaiting approval)
 - [ ] Workflow Planning
 - [ ] Application Design
 - [ ] Units Generation
