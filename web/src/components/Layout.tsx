@@ -8,15 +8,25 @@ export function Layout() {
   return (
     <>
       <header className="top">
-        <strong className="brand">Acme Furniture quotations</strong>
+        <strong className="brand">
+          <span className="brand-mark" aria-hidden="true">
+            AF
+          </span>
+          Acme Furniture quotations
+        </strong>
         <nav aria-label="Main">
           <NavLink to="/deals">Deals</NavLink>
           <NavLink to="/products">Price list</NavLink>
           {director && <NavLink to="/approvals">Approvals</NavLink>}
           {director && <NavLink to="/reports">Monthly numbers</NavLink>}
         </nav>
-        <span className="who">{me?.full_name}</span>
-        <button type="button" onClick={() => void signOut()}>
+        <span className="who">
+          <span className="avatar" aria-hidden="true">
+            {initials(me?.full_name)}
+          </span>
+          {me?.full_name}
+        </span>
+        <button type="button" className="ghost" onClick={() => void signOut()}>
           Sign out
         </button>
       </header>
@@ -25,4 +35,15 @@ export function Layout() {
       </main>
     </>
   );
+}
+
+/** Two letters for the round name badge, such as "TA" for Tanvir Ahmed. */
+function initials(name = ''): string {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join('')
+    .toUpperCase();
 }

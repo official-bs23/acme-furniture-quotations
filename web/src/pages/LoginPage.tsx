@@ -16,8 +16,12 @@ export function LoginPage() {
 
   return (
     <main className="login">
+      <span className="brand-mark brand-mark-large" aria-hidden="true">
+        AF
+      </span>
       <h1>Acme Furniture quotations</h1>
-      <form onSubmit={submit} aria-label="Sign in">
+      <p className="hint">Sign in to work on deals, quotations and approvals.</p>
+      <form onSubmit={submit} aria-label="Sign in" className="card">
         <label>
           Email
           <input

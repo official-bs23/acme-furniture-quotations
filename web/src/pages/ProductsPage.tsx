@@ -78,7 +78,7 @@ function NewProduct({ onDone }: { onDone(): void }) {
     void run(() => api.post('/api/v1/products', form)).then((done) => done && onDone());
   };
   return (
-    <form onSubmit={submit} aria-label="Add product" className="card">
+    <form onSubmit={submit} aria-label="Add product" className="card form-grid">
       <h2>Add a product</h2>
       <label>
         SKU

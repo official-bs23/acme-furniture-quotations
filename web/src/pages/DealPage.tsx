@@ -24,7 +24,7 @@ export function DealPage() {
   return (
     <section>
       <h1>{deal.data.title}</h1>
-      <dl className="facts">
+      <dl className="facts card">
         <dt>Customer</dt>
         <dd>{deal.data.customer.name}</dd>
         <dt>Stage</dt>
@@ -66,6 +66,13 @@ function Versions({ quotations }: { quotations: Quotation[] }) {
         </tr>
       </thead>
       <tbody>
+        {quotations.length === 0 && (
+          <tr>
+            <td colSpan={4} className="empty">
+              No quotations yet
+            </td>
+          </tr>
+        )}
         {quotations.map((quotation) => (
           <tr key={quotation.id} data-testid={`version-${quotation.version}`}>
             <td>
@@ -109,7 +116,7 @@ function DealActions({ dealId, onChange }: { dealId: string; onChange(): void })
           Reason the deal was lost
           <input value={reason} onChange={(e) => setReason(e.target.value)} />
         </label>
-        <button type="submit" disabled={busy}>
+        <button type="submit" className="danger" disabled={busy}>
           Mark lost
         </button>
       </form>

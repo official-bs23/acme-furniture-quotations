@@ -91,7 +91,7 @@ function NewDeal() {
   };
 
   return (
-    <form onSubmit={submit} aria-label="New deal" className="card">
+    <form onSubmit={submit} aria-label="New deal" className="card form-grid">
       <h2>New deal</h2>
       <label>
         Customer
