@@ -24,7 +24,7 @@ paths:
                 access_token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example.signature
                 token_type: Bearer
                 expires_in: 900
-                refresh_token: k3Jd9xQm2...opaque
+                refresh_token: example-refresh-token
                 refresh_expires_at: 2026-12-28T05:00:00.000Z
         "401":
           description: INVALID_CREDENTIALS
@@ -88,7 +88,7 @@ paths:
             examples:
               example:
                 value:
-                  refresh_token: k3Jd9xQm2...opaque
+                  refresh_token: example-refresh-token
       responses:
         "200":
           description: Success
@@ -98,7 +98,7 @@ paths:
                 access_token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example.signature
                 token_type: Bearer
                 expires_in: 900
-                refresh_token: k3Jd9xQm2...opaque
+                refresh_token: example-refresh-token
                 refresh_expires_at: 2026-12-28T05:00:00.000Z
         "401":
           description: UNAUTHENTICATED
@@ -148,7 +148,7 @@ paths:
             examples:
               example:
                 value:
-                  refresh_token: k3Jd9xQm2...opaque
+                  refresh_token: example-refresh-token
       responses:
         "204":
           description: Signed out
@@ -3004,7 +3004,7 @@ components:
       properties:
         refresh_token:
           type: string
-          example: k3Jd9x...opaque-refresh-token
+          example: example-refresh-token
       required:
         - refresh_token
     CreateCustomerDto:

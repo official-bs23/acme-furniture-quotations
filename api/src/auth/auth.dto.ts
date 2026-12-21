@@ -18,7 +18,7 @@ export class LoginDto {
 }
 
 export class RefreshDto {
-  @ApiProperty({ example: 'k3Jd9x...opaque-refresh-token' })
+  @ApiProperty({ example: 'example-refresh-token' })
   @IsNotEmpty()
   @IsString()
   @MaxLength(200)

@@ -12,7 +12,7 @@ const TOKEN_EXAMPLE = {
   access_token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example.signature',
   token_type: 'Bearer',
   expires_in: 900,
-  refresh_token: 'k3Jd9xQm2...opaque',
+  refresh_token: 'example-refresh-token',
   refresh_expires_at: '2026-12-28T05:00:00.000Z',
 };
 
@@ -49,7 +49,7 @@ export class AuthController {
   @ApiDoc(
     {
       summary: 'Swap a refresh token for a new token pair (the old one stops working)',
-      request: { type: RefreshDto, example: { refresh_token: 'k3Jd9xQm2...opaque' } },
+      request: { type: RefreshDto, example: { refresh_token: 'example-refresh-token' } },
       success: { status: 200, example: TOKEN_EXAMPLE },
       errors: [
         { status: 401, code: 'UNAUTHENTICATED' },
@@ -67,7 +67,7 @@ export class AuthController {
   @ApiBearerAuth()
   @ApiDoc({
     summary: 'Sign out: the refresh token is revoked',
-    request: { type: RefreshDto, example: { refresh_token: 'k3Jd9xQm2...opaque' } },
+    request: { type: RefreshDto, example: { refresh_token: 'example-refresh-token' } },
     success: { status: 204, description: 'Signed out' },
     errors: [{ status: 422, code: 'VALIDATION_FAILED', fields: [{ field: 'refresh_token', code: 'REQUIRED' }] }],
   })
