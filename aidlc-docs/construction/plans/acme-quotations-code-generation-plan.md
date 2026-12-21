@@ -34,4 +34,4 @@ This plan is the single source of truth for Code Generation. Application code go
 - [x] Step 18: Browser tests: Playwright config whose webServer starts the API on PGlite with seed data and a fixed clock and the built web app; four main flows (P4)
 - [x] Step 19: Deployment: multi-stage non-root `Dockerfile` and `.dockerignore` in `api/` and `web/` (hadolint clean), `docker-compose.yml` (db, api, web) with health checks and defaults so no `.env` is needed, yamllint clean
 - [x] Step 20: Documentation: `README.md` (Setup, Usage, Test with exact commands, 150+ words), `SUBMISSION.md` with parts, code summary in `aidlc-docs/construction/acme-quotations/code/code-summary.md`
-- [ ] Step 21: Quality pass on a fresh clone with no `.env`: `make install && make test && make lint`; coverage API 80%+ and web 65%+; duplication under 5%; `npm audit` clean in each part; secret scan of the full history
+- [x] Step 21: Quality pass on a fresh clone with no `.env`: `make install && make test && make lint`; coverage API 80%+ and web 65%+; duplication under 5%; `npm audit` clean in each part; secret scan of the full history
