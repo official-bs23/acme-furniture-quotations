@@ -1,0 +1,10 @@
+# Reviewed false positives (gitleaks): none of these is a secret.
+# A SHA-256 file hash written by the BMAD installer, and an old documentation example of a refresh token.
+336da81c62a81aae6a2ef9c8577e291221d8d194:_bmad/_config/files-manifest.csv:generic-api-key:48
+9025e402c4838c188e4e92f2754386fda2a36751:api/src/auth/auth.controller.ts:generic-api-key:15
+9025e402c4838c188e4e92f2754386fda2a36751:api/src/auth/auth.controller.ts:generic-api-key:52
+9025e402c4838c188e4e92f2754386fda2a36751:api/src/auth/auth.controller.ts:generic-api-key:70
+b0bcec627b28b60535e2c7c38be08bcadf025b5d:docs/api/openapi.yaml:generic-api-key:27
+b0bcec627b28b60535e2c7c38be08bcadf025b5d:docs/api/openapi.yaml:generic-api-key:91
+b0bcec627b28b60535e2c7c38be08bcadf025b5d:docs/api/openapi.yaml:generic-api-key:101
+b0bcec627b28b60535e2c7c38be08bcadf025b5d:docs/api/openapi.yaml:generic-api-key:151

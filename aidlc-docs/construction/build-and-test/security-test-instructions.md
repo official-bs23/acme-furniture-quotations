@@ -21,4 +21,4 @@ gitleaks git .
 git log --all --name-only --pretty=format: | sort -u | grep -E '^\.env$|\.pem$|\.key$'   # expected: no output
 ```
 
-`.env` is ignored by `.gitignore`; only `.env.example` with local-only placeholder values is committed. gitleaks reports only false positives: SHA-256 file hashes in `_bmad/_config/files-manifest.csv` written by the BMAD installer, and an old documentation example of a refresh token (`k3Jd9xQm2...opaque`) that was never a real token and has since been replaced.
+`.env` is ignored by `.gitignore`; only `.env.example` with local-only placeholder values is committed. gitleaks finds no secrets. `.gitleaksignore` lists eight reviewed false positives by fingerprint: SHA-256 file hashes in `_bmad/_config/files-manifest.csv` written by the BMAD installer, and an old documentation example of a refresh token (`k3Jd9xQm2...opaque`) that was never a real token and has since been replaced.
