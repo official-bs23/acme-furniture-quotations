@@ -2,7 +2,7 @@
 # the API tests use an in-memory PostgreSQL (PGlite) and the browser tests start their own servers.
 
 PARTS := api web e2e
-REDOCLY := REDOCLY_TELEMETRY=off npx --yes @redocly/cli@2.97.0
+REDOCLY := REDOCLY_TELEMETRY=off npx --yes @redocly/cli@2.88.0
 
 .PHONY: install test test-api test-web test-e2e lint build up
 
