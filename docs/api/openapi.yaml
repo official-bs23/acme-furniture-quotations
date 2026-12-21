@@ -1,0 +1,3185 @@
+openapi: 3.0.0
+paths:
+  /api/v1/auth/login:
+    post:
+      operationId: AuthController_login
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginDto"
+            examples:
+              example:
+                value:
+                  email: tanvir@acme-furniture.example
+                  password: a-long-pass-phrase
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                access_token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example.signature
+                token_type: Bearer
+                expires_in: 900
+                refresh_token: k3Jd9xQm2...opaque
+                refresh_expires_at: 2026-12-28T05:00:00.000Z
+        "401":
+          description: INVALID_CREDENTIALS
+          content:
+            application/problem+json:
+              examples:
+                INVALID_CREDENTIALS:
+                  value:
+                    type: https://acme-furniture.example/problems/invalid-credentials
+                    title: Unauthorized
+                    status: 401
+                    code: INVALID_CREDENTIALS
+                    message: Email or password is wrong.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-furniture.example/problems/validation-failed
+                    title: Unprocessable content
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: email
+                        code: INVALID
+                        message: This value is not valid.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "429":
+          description: TOO_MANY_REQUESTS
+          content:
+            application/problem+json:
+              examples:
+                TOO_MANY_REQUESTS:
+                  value:
+                    type: https://acme-furniture.example/problems/too-many-requests
+                    title: Too many requests
+                    status: 429
+                    code: TOO_MANY_REQUESTS
+                    message: Too many attempts. Please wait a minute and try again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      summary: Sign in with email and password
+      tags:
+        - Auth
+      security: []
+  /api/v1/auth/refresh:
+    post:
+      operationId: AuthController_refresh
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RefreshDto"
+            examples:
+              example:
+                value:
+                  refresh_token: k3Jd9xQm2...opaque
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                access_token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example.signature
+                token_type: Bearer
+                expires_in: 900
+                refresh_token: k3Jd9xQm2...opaque
+                refresh_expires_at: 2026-12-28T05:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-furniture.example/problems/unauthenticated
+                    title: Unauthorized
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-furniture.example/problems/validation-failed
+                    title: Unprocessable content
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: refresh_token
+                        code: REQUIRED
+                        message: This field is required.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      summary: Swap a refresh token for a new token pair (the old one stops working)
+      tags:
+        - Auth
+      security: []
+  /api/v1/auth/logout:
+    post:
+      operationId: AuthController_logout
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RefreshDto"
+            examples:
+              example:
+                value:
+                  refresh_token: k3Jd9xQm2...opaque
+      responses:
+        "204":
+          description: Signed out
+          content:
+            application/json:
+              example: null
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-furniture.example/problems/unauthenticated
+                    title: Unauthorized
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-furniture.example/problems/forbidden
+                    title: Forbidden
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-furniture.example/problems/validation-failed
+                    title: Unprocessable content
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: refresh_token
+                        code: REQUIRED
+                        message: This field is required.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: "Sign out: the refresh token is revoked"
+      tags:
+        - Auth
+  /api/v1/auth/me:
+    get:
+      operationId: AuthController_me
+      parameters: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000002
+                email: tanvir@acme-furniture.example
+                full_name: Tanvir Ahmed
+                role: salesperson
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-furniture.example/problems/unauthenticated
+                    title: Unauthorized
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-furniture.example/problems/forbidden
+                    title: Forbidden
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: Who am I
+      tags:
+        - Auth
+  /api/v1/customers:
+    get:
+      operationId: CustomersController_list
+      parameters:
+        - name: page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            example: 1
+            type: number
+        - name: per_page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            maximum: 100
+            default: 20
+            example: 20
+            type: number
+        - name: sort
+          required: false
+          in: query
+          description: Field to sort by; prefix with - for descending.
+          schema:
+            example: -created_at
+            type: string
+        - name: q
+          required: false
+          in: query
+          description: Search in the English and Bangla name
+          schema:
+            example: হাসান
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                data:
+                  - id: 01938f2e-0000-7000-8000-000000000011
+                    name: Mr Hasan
+                    name_bn: মোঃ হাসান
+                    phone: "+8801711000000"
+                    email: hasan@example.com
+                    created_at: 2026-12-01T05:00:00.000Z
+                    updated_at: 2026-12-01T05:00:00.000Z
+                meta:
+                  page: 1
+                  per_page: 20
+                  total: 1
+                  total_pages: 1
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-furniture.example/problems/unauthenticated
+                    title: Unauthorized
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-furniture.example/problems/forbidden
+                    title: Forbidden
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-furniture.example/problems/validation-failed
+                    title: Unprocessable content
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: per_page
+                        code: OUT_OF_RANGE
+                        message: This value is out of range.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      summary: List and search customers (English or Bangla name)
+      tags:
+        - Customers
+    post:
+      operationId: CustomersController_create
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCustomerDto"
+            examples:
+              example:
+                value:
+                  name: Mr Hasan
+                  name_bn: মোঃ হাসান
+                  phone: "+8801711000000"
+                  email: hasan@example.com
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000011
+                name: Mr Hasan
+                name_bn: মোঃ হাসান
+                phone: "+8801711000000"
+                email: hasan@example.com
+                created_at: 2026-12-01T05:00:00.000Z
+                updated_at: 2026-12-01T05:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-furniture.example/problems/unauthenticated
+                    title: Unauthorized
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-furniture.example/problems/forbidden
+                    title: Forbidden
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-furniture.example/problems/validation-failed
+                    title: Unprocessable content
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: name
+                        code: REQUIRED
+                        message: This field is required.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      summary: Add a customer
+      tags:
+        - Customers
+  /api/v1/customers/{id}:
+    get:
+      operationId: CustomersController_get
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000011
+                name: Mr Hasan
+                name_bn: মোঃ হাসান
+                phone: "+8801711000000"
+                email: hasan@example.com
+                created_at: 2026-12-01T05:00:00.000Z
+                updated_at: 2026-12-01T05:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-furniture.example/problems/unauthenticated
+                    title: Unauthorized
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-furniture.example/problems/forbidden
+                    title: Forbidden
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-furniture.example/problems/not-found
+                    title: Not found
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      summary: Get one customer
+      tags:
+        - Customers
+    patch:
+      operationId: CustomersController_update
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateCustomerDto"
+            examples:
+              example:
+                value:
+                  phone: "+8801811000000"
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000011
+                name: Mr Hasan
+                name_bn: মোঃ হাসান
+                phone: "+8801811000000"
+                email: hasan@example.com
+                created_at: 2026-12-01T05:00:00.000Z
+                updated_at: 2026-12-01T05:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-furniture.example/problems/unauthenticated
+                    title: Unauthorized
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-furniture.example/problems/forbidden
+                    title: Forbidden
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-furniture.example/problems/not-found
+                    title: Not found
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-furniture.example/problems/validation-failed
+                    title: Unprocessable content
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: phone
+                        code: INVALID
+                        message: This value is not valid.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      summary: Change a customer
+      tags:
+        - Customers
+  /api/v1/products:
+    get:
+      operationId: ProductsController_list
+      parameters:
+        - name: page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            example: 1
+            type: number
+        - name: per_page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            maximum: 100
+            default: 20
+            example: 20
+            type: number
+        - name: sort
+          required: false
+          in: query
+          description: Field to sort by; prefix with - for descending.
+          schema:
+            example: -created_at
+            type: string
+        - name: q
+          required: false
+          in: query
+          description: Search in the SKU and the English and Bangla name
+          schema:
+            example: sofa
+            type: string
+        - name: active
+          required: false
+          in: query
+          description: Only active (true) or inactive (false) products
+          schema:
+            example: true
+            type: boolean
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                data:
+                  - id: 01938f2e-0000-7000-8000-000000000021
+                    sku: SOF-001
+                    name: Three-seat sofa
+                    name_bn: তিন আসনের সোফা
+                    unit_price: "60000.00"
+                    currency: BDT
+                    is_active: true
+                    created_at: 2026-12-01T05:00:00.000Z
+                    updated_at: 2026-12-01T05:00:00.000Z
+                meta:
+                  page: 1
+                  per_page: 20
+                  total: 1
+                  total_pages: 1
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-furniture.example/problems/unauthenticated
+                    title: Unauthorized
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-furniture.example/problems/forbidden
+                    title: Forbidden
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-furniture.example/problems/validation-failed
+                    title: Unprocessable content
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: sort
+                        code: NOT_ALLOWED
+                        message: This value is not allowed.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      summary: List and search the price list
+      tags:
+        - Price list
+    post:
+      operationId: ProductsController_create
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateProductDto"
+            examples:
+              example:
+                value:
+                  sku: SOF-001
+                  name: Three-seat sofa
+                  name_bn: তিন আসনের সোফা
+                  unit_price: "60000.00"
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000021
+                sku: SOF-001
+                name: Three-seat sofa
+                name_bn: তিন আসনের সোফা
+                unit_price: "60000.00"
+                currency: BDT
+                is_active: true
+                created_at: 2026-12-01T05:00:00.000Z
+                updated_at: 2026-12-01T05:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-furniture.example/problems/unauthenticated
+                    title: Unauthorized
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-furniture.example/problems/forbidden
+                    title: Forbidden
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "409":
+          description: DUPLICATE
+          content:
+            application/problem+json:
+              examples:
+                DUPLICATE:
+                  value:
+                    type: https://acme-furniture.example/problems/duplicate
+                    title: Conflict
+                    status: 409
+                    code: DUPLICATE
+                    message: This already exists.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-furniture.example/problems/validation-failed
+                    title: Unprocessable content
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: unit_price
+                        code: INVALID
+                        message: This value is not valid.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      summary: Add a product to the price list (director)
+      tags:
+        - Price list
+  /api/v1/products/{id}:
+    patch:
+      operationId: ProductsController_update
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateProductDto"
+            examples:
+              example:
+                value:
+                  unit_price: "65000.00"
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000021
+                sku: SOF-001
+                name: Three-seat sofa
+                name_bn: তিন আসনের সোফা
+                unit_price: "65000.00"
+                currency: BDT
+                is_active: true
+                created_at: 2026-12-01T05:00:00.000Z
+                updated_at: 2026-12-01T05:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-furniture.example/problems/unauthenticated
+                    title: Unauthorized
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-furniture.example/problems/forbidden
+                    title: Forbidden
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-furniture.example/problems/not-found
+                    title: Not found
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-furniture.example/problems/validation-failed
+                    title: Unprocessable content
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: unit_price
+                        code: INVALID
+                        message: This value is not valid.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      summary: Change a price, rename or deactivate a product (director). Existing quotations keep their prices.
+      tags:
+        - Price list
+  /api/v1/deals:
+    get:
+      operationId: DealsController_list
+      parameters:
+        - name: page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            example: 1
+            type: number
+        - name: per_page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            maximum: 100
+            default: 20
+            example: 20
+            type: number
+        - name: sort
+          required: false
+          in: query
+          description: Field to sort by; prefix with - for descending.
+          schema:
+            example: -created_at
+            type: string
+        - name: stage
+          required: false
+          in: query
+          schema:
+            example: proposal
+            type: string
+            enum:
+              - new
+              - qualified
+              - proposal
+              - won
+              - lost
+        - name: customer_id
+          required: false
+          in: query
+          schema:
+            example: 01938f2e-0000-7000-8000-000000000011
+            type: string
+        - name: salesperson_id
+          required: false
+          in: query
+          description: "Director only: deals of one salesperson"
+          schema:
+            example: 01938f2e-0000-7000-8000-000000000002
+            type: string
+        - name: q
+          required: false
+          in: query
+          description: Search the title and the customer name (English or Bangla)
+          schema:
+            example: হাসান
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                data:
+                  - id: 01938f2e-0000-7000-8000-000000000031
+                    title: Sofa set for new flat
+                    customer:
+                      id: 01938f2e-0000-7000-8000-000000000011
+                      name: Mr Hasan
+                      name_bn: মোঃ হাসান
+                    salesperson:
+                      id: 01938f2e-0000-7000-8000-000000000002
+                      full_name: Tanvir Ahmed
+                    expected_amount: "80000.00"
+                    currency: BDT
+                    stage: proposal
+                    lost_reason: null
+                    lost_at: null
+                    won_quotation_id: null
+                    won_amount: null
+                    won_at: null
+                    created_at: 2026-12-01T05:00:00.000Z
+                    updated_at: 2026-12-01T05:00:00.000Z
+                meta:
+                  page: 1
+                  per_page: 20
+                  total: 1
+                  total_pages: 1
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-furniture.example/problems/unauthenticated
+                    title: Unauthorized
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-furniture.example/problems/forbidden
+                    title: Forbidden
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-furniture.example/problems/validation-failed
+                    title: Unprocessable content
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: stage
+                        code: NOT_ALLOWED
+                        message: This value is not allowed.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      summary: List deals by stage and customer (salespeople see only their own)
+      tags:
+        - Deals
+    post:
+      operationId: DealsController_create
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateDealDto"
+            examples:
+              example:
+                value:
+                  customer_id: 01938f2e-0000-7000-8000-000000000011
+                  title: Sofa set for new flat
+                  expected_amount: "80000.00"
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000031
+                title: Sofa set for new flat
+                customer:
+                  id: 01938f2e-0000-7000-8000-000000000011
+                  name: Mr Hasan
+                  name_bn: মোঃ হাসান
+                salesperson:
+                  id: 01938f2e-0000-7000-8000-000000000002
+                  full_name: Tanvir Ahmed
+                expected_amount: "80000.00"
+                currency: BDT
+                stage: new
+                lost_reason: null
+                lost_at: null
+                won_quotation_id: null
+                won_amount: null
+                won_at: null
+                created_at: 2026-12-01T05:00:00.000Z
+                updated_at: 2026-12-01T05:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-furniture.example/problems/unauthenticated
+                    title: Unauthorized
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-furniture.example/problems/forbidden
+                    title: Forbidden
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-furniture.example/problems/validation-failed
+                    title: Unprocessable content
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: customer_id
+                        code: REQUIRED
+                        message: This field is required.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      summary: Open a deal for a customer
+      tags:
+        - Deals
+  /api/v1/deals/{id}:
+    get:
+      operationId: DealsController_get
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000031
+                title: Sofa set for new flat
+                customer:
+                  id: 01938f2e-0000-7000-8000-000000000011
+                  name: Mr Hasan
+                  name_bn: মোঃ হাসান
+                salesperson:
+                  id: 01938f2e-0000-7000-8000-000000000002
+                  full_name: Tanvir Ahmed
+                expected_amount: "80000.00"
+                currency: BDT
+                stage: proposal
+                lost_reason: null
+                lost_at: null
+                won_quotation_id: null
+                won_amount: null
+                won_at: null
+                created_at: 2026-12-01T05:00:00.000Z
+                updated_at: 2026-12-01T05:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-furniture.example/problems/unauthenticated
+                    title: Unauthorized
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-furniture.example/problems/forbidden
+                    title: Forbidden
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-furniture.example/problems/not-found
+                    title: Not found
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      summary: Get one deal
+      tags:
+        - Deals
+    patch:
+      operationId: DealsController_update
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateDealDto"
+            examples:
+              example:
+                value:
+                  stage: qualified
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000031
+                title: Sofa set for new flat
+                customer:
+                  id: 01938f2e-0000-7000-8000-000000000011
+                  name: Mr Hasan
+                  name_bn: মোঃ হাসান
+                salesperson:
+                  id: 01938f2e-0000-7000-8000-000000000002
+                  full_name: Tanvir Ahmed
+                expected_amount: "80000.00"
+                currency: BDT
+                stage: qualified
+                lost_reason: null
+                lost_at: null
+                won_quotation_id: null
+                won_amount: null
+                won_at: null
+                created_at: 2026-12-01T05:00:00.000Z
+                updated_at: 2026-12-01T05:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-furniture.example/problems/unauthenticated
+                    title: Unauthorized
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-furniture.example/problems/forbidden
+                    title: Forbidden
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-furniture.example/problems/not-found
+                    title: Not found
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "409":
+          description: DEAL_CLOSED
+          content:
+            application/problem+json:
+              examples:
+                DEAL_CLOSED:
+                  value:
+                    type: https://acme-furniture.example/problems/deal-closed
+                    title: Conflict
+                    status: 409
+                    code: DEAL_CLOSED
+                    message: This deal is already won or lost and cannot change.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: WON_ONLY_BY_ACCEPTANCE
+          content:
+            application/problem+json:
+              examples:
+                WON_ONLY_BY_ACCEPTANCE:
+                  value:
+                    type: https://acme-furniture.example/problems/won-only-by-acceptance
+                    title: Unprocessable content
+                    status: 422
+                    code: WON_ONLY_BY_ACCEPTANCE
+                    message: A deal becomes Won only when the customer accepts a quotation.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      summary: Change the title, expected amount or open stage of a deal (never Won)
+      tags:
+        - Deals
+  /api/v1/deals/{id}/lose:
+    post:
+      operationId: DealsController_lose
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoseDealDto"
+            examples:
+              example:
+                value:
+                  reason: Bought from another shop
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000031
+                title: Sofa set for new flat
+                customer:
+                  id: 01938f2e-0000-7000-8000-000000000011
+                  name: Mr Hasan
+                  name_bn: মোঃ হাসান
+                salesperson:
+                  id: 01938f2e-0000-7000-8000-000000000002
+                  full_name: Tanvir Ahmed
+                expected_amount: "80000.00"
+                currency: BDT
+                stage: lost
+                lost_reason: Bought from another shop
+                lost_at: 2026-12-01T05:00:00.000Z
+                won_quotation_id: null
+                won_amount: null
+                won_at: null
+                created_at: 2026-12-01T05:00:00.000Z
+                updated_at: 2026-12-01T05:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-furniture.example/problems/unauthenticated
+                    title: Unauthorized
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-furniture.example/problems/forbidden
+                    title: Forbidden
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-furniture.example/problems/not-found
+                    title: Not found
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "409":
+          description: DEAL_CLOSED
+          content:
+            application/problem+json:
+              examples:
+                DEAL_CLOSED:
+                  value:
+                    type: https://acme-furniture.example/problems/deal-closed
+                    title: Conflict
+                    status: 409
+                    code: DEAL_CLOSED
+                    message: This deal is already won or lost and cannot change.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-furniture.example/problems/validation-failed
+                    title: Unprocessable content
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: reason
+                        code: TOO_SHORT
+                        message: This value is too short.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      summary: Mark a deal Lost with a reason; its open quotations are cancelled
+      tags:
+        - Deals
+  /api/v1/deals/{id}/history:
+    get:
+      operationId: DealsController_history
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+        - name: page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            example: 1
+            type: number
+        - name: per_page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            maximum: 100
+            default: 20
+            example: 20
+            type: number
+        - name: sort
+          required: false
+          in: query
+          description: Field to sort by; prefix with - for descending.
+          schema:
+            example: -created_at
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                data:
+                  - id: 01938f2e-0000-7000-8000-000000000051
+                    entity_type: quotation
+                    entity_id: 01938f2e-0000-7000-8000-000000000041
+                    action: sent
+                    before:
+                      status: draft
+                    after:
+                      status: sent
+                      valid_until: 2026-12-16
+                    actor:
+                      id: 01938f2e-0000-7000-8000-000000000002
+                      full_name: Tanvir Ahmed
+                    occurred_at: 2026-12-01T05:00:00.000Z
+                meta:
+                  page: 1
+                  per_page: 20
+                  total: 1
+                  total_pages: 1
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-furniture.example/problems/unauthenticated
+                    title: Unauthorized
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-furniture.example/problems/forbidden
+                    title: Forbidden
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-furniture.example/problems/not-found
+                    title: Not found
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      summary: Every change to the deal and its quotations, newest first, with who and when
+      tags:
+        - Deals
+  /api/v1/deals/{id}/quotations:
+    post:
+      operationId: QuotationsController_create
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateQuotationDto"
+            examples:
+              example:
+                value:
+                  lines:
+                    - product_id: 01938f2e-0000-7000-8000-000000000021
+                      quantity: 1
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000041
+                deal_id: 01938f2e-0000-7000-8000-000000000031
+                version: 1
+                status: draft
+                total: "63000.00"
+                currency: BDT
+                needs_approval: false
+                approved_by: null
+                approved_at: null
+                return_note: null
+                sent_at: null
+                valid_until: null
+                accepted_at: null
+                rejected_at: null
+                rejection_reason: null
+                cancelled_at: null
+                revised_from_id: null
+                lines:
+                  - position: 1
+                    product_id: 01938f2e-0000-7000-8000-000000000021
+                    product_name: Three-seat sofa
+                    unit_price: "60000.00"
+                    quantity: 1
+                    line_total: "60000.00"
+                  - position: 2
+                    product_id: 01938f2e-0000-7000-8000-000000000022
+                    product_name: Cushion
+                    unit_price: "1500.00"
+                    quantity: 2
+                    line_total: "3000.00"
+                created_at: 2026-12-01T05:00:00.000Z
+                updated_at: 2026-12-01T05:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-furniture.example/problems/unauthenticated
+                    title: Unauthorized
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-furniture.example/problems/forbidden
+                    title: Forbidden
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-furniture.example/problems/not-found
+                    title: Not found
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "409":
+          description: DEAL_CLOSED
+          content:
+            application/problem+json:
+              examples:
+                DEAL_CLOSED:
+                  value:
+                    type: https://acme-furniture.example/problems/deal-closed
+                    title: Conflict
+                    status: 409
+                    code: DEAL_CLOSED
+                    message: This deal is already won or lost and cannot change.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-furniture.example/problems/validation-failed
+                    title: Unprocessable content
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: lines[0].product_id
+                        code: PRODUCT_INACTIVE
+                        message: This product is no longer sold.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      summary: Start a quotation (the next version) for a deal; prices come from the price list
+      tags:
+        - Quotations
+    get:
+      operationId: QuotationsController_listForDeal
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                - id: 01938f2e-0000-7000-8000-000000000041
+                  deal_id: 01938f2e-0000-7000-8000-000000000031
+                  version: 1
+                  status: sent
+                  total: "63000.00"
+                  currency: BDT
+                  needs_approval: false
+                  approved_by: null
+                  approved_at: null
+                  return_note: null
+                  sent_at: 2026-12-01T05:00:00.000Z
+                  valid_until: 2026-12-16
+                  accepted_at: null
+                  rejected_at: null
+                  rejection_reason: null
+                  cancelled_at: null
+                  revised_from_id: null
+                  lines:
+                    - position: 1
+                      product_id: 01938f2e-0000-7000-8000-000000000021
+                      product_name: Three-seat sofa
+                      unit_price: "60000.00"
+                      quantity: 1
+                      line_total: "60000.00"
+                    - position: 2
+                      product_id: 01938f2e-0000-7000-8000-000000000022
+                      product_name: Cushion
+                      unit_price: "1500.00"
+                      quantity: 2
+                      line_total: "3000.00"
+                  created_at: 2026-12-01T05:00:00.000Z
+                  updated_at: 2026-12-01T05:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-furniture.example/problems/unauthenticated
+                    title: Unauthorized
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-furniture.example/problems/forbidden
+                    title: Forbidden
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-furniture.example/problems/not-found
+                    title: Not found
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      summary: Every quotation version of a deal, newest first
+      tags:
+        - Quotations
+  /api/v1/quotations/{id}:
+    get:
+      operationId: QuotationsController_get
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000041
+                deal_id: 01938f2e-0000-7000-8000-000000000031
+                version: 1
+                status: sent
+                total: "63000.00"
+                currency: BDT
+                needs_approval: false
+                approved_by: null
+                approved_at: null
+                return_note: null
+                sent_at: 2026-12-01T05:00:00.000Z
+                valid_until: 2026-12-16
+                accepted_at: null
+                rejected_at: null
+                rejection_reason: null
+                cancelled_at: null
+                revised_from_id: null
+                lines:
+                  - position: 1
+                    product_id: 01938f2e-0000-7000-8000-000000000021
+                    product_name: Three-seat sofa
+                    unit_price: "60000.00"
+                    quantity: 1
+                    line_total: "60000.00"
+                  - position: 2
+                    product_id: 01938f2e-0000-7000-8000-000000000022
+                    product_name: Cushion
+                    unit_price: "1500.00"
+                    quantity: 2
+                    line_total: "3000.00"
+                created_at: 2026-12-01T05:00:00.000Z
+                updated_at: 2026-12-01T05:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-furniture.example/problems/unauthenticated
+                    title: Unauthorized
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-furniture.example/problems/forbidden
+                    title: Forbidden
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-furniture.example/problems/not-found
+                    title: Not found
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      summary: Get one quotation with its lines
+      tags:
+        - Quotations
+  /api/v1/quotations/{id}/lines:
+    put:
+      operationId: QuotationsController_replaceLines
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LinesDto"
+            examples:
+              example:
+                value:
+                  lines:
+                    - product_id: 01938f2e-0000-7000-8000-000000000021
+                      quantity: 2
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000041
+                deal_id: 01938f2e-0000-7000-8000-000000000031
+                version: 1
+                status: draft
+                total: "63000.00"
+                currency: BDT
+                needs_approval: false
+                approved_by: null
+                approved_at: null
+                return_note: null
+                sent_at: null
+                valid_until: null
+                accepted_at: null
+                rejected_at: null
+                rejection_reason: null
+                cancelled_at: null
+                revised_from_id: null
+                lines:
+                  - position: 1
+                    product_id: 01938f2e-0000-7000-8000-000000000021
+                    product_name: Three-seat sofa
+                    unit_price: "60000.00"
+                    quantity: 1
+                    line_total: "60000.00"
+                  - position: 2
+                    product_id: 01938f2e-0000-7000-8000-000000000022
+                    product_name: Cushion
+                    unit_price: "1500.00"
+                    quantity: 2
+                    line_total: "3000.00"
+                created_at: 2026-12-01T05:00:00.000Z
+                updated_at: 2026-12-01T05:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-furniture.example/problems/unauthenticated
+                    title: Unauthorized
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-furniture.example/problems/forbidden
+                    title: Forbidden
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-furniture.example/problems/not-found
+                    title: Not found
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "409":
+          description: QUOTATION_LOCKED
+          content:
+            application/problem+json:
+              examples:
+                QUOTATION_LOCKED:
+                  value:
+                    type: https://acme-furniture.example/problems/quotation-locked
+                    title: Conflict
+                    status: 409
+                    code: QUOTATION_LOCKED
+                    message: Only a draft quotation can be changed. Make a new version instead.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-furniture.example/problems/validation-failed
+                    title: Unprocessable content
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: lines[0].quantity
+                        code: OUT_OF_RANGE
+                        message: This value is out of range.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      summary: Replace the lines of a draft quotation
+      tags:
+        - Quotations
+  /api/v1/quotations/{id}/revise:
+    post:
+      operationId: QuotationsController_revise
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000042
+                deal_id: 01938f2e-0000-7000-8000-000000000031
+                version: 2
+                status: draft
+                total: "63000.00"
+                currency: BDT
+                needs_approval: false
+                approved_by: null
+                approved_at: null
+                return_note: null
+                sent_at: null
+                valid_until: null
+                accepted_at: null
+                rejected_at: null
+                rejection_reason: null
+                cancelled_at: null
+                revised_from_id: 01938f2e-0000-7000-8000-000000000041
+                lines:
+                  - position: 1
+                    product_id: 01938f2e-0000-7000-8000-000000000021
+                    product_name: Three-seat sofa
+                    unit_price: "60000.00"
+                    quantity: 1
+                    line_total: "60000.00"
+                  - position: 2
+                    product_id: 01938f2e-0000-7000-8000-000000000022
+                    product_name: Cushion
+                    unit_price: "1500.00"
+                    quantity: 2
+                    line_total: "3000.00"
+                created_at: 2026-12-01T05:00:00.000Z
+                updated_at: 2026-12-01T05:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-furniture.example/problems/unauthenticated
+                    title: Unauthorized
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-furniture.example/problems/forbidden
+                    title: Forbidden
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-furniture.example/problems/not-found
+                    title: Not found
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "409":
+          description: DEAL_CLOSED
+          content:
+            application/problem+json:
+              examples:
+                DEAL_CLOSED:
+                  value:
+                    type: https://acme-furniture.example/problems/deal-closed
+                    title: Conflict
+                    status: 409
+                    code: DEAL_CLOSED
+                    message: This deal is already won or lost and cannot change.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      summary: Make a new draft version copied from this one, at the same prices
+      tags:
+        - Quotations
+  /api/v1/quotations/{id}/submit:
+    post:
+      operationId: QuotationsController_submit
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000041
+                deal_id: 01938f2e-0000-7000-8000-000000000031
+                version: 1
+                status: pending_approval
+                total: "63000.00"
+                currency: BDT
+                needs_approval: true
+                approved_by: null
+                approved_at: null
+                return_note: null
+                sent_at: null
+                valid_until: null
+                accepted_at: null
+                rejected_at: null
+                rejection_reason: null
+                cancelled_at: null
+                revised_from_id: null
+                lines:
+                  - position: 1
+                    product_id: 01938f2e-0000-7000-8000-000000000021
+                    product_name: Three-seat sofa
+                    unit_price: "60000.00"
+                    quantity: 1
+                    line_total: "60000.00"
+                  - position: 2
+                    product_id: 01938f2e-0000-7000-8000-000000000022
+                    product_name: Cushion
+                    unit_price: "1500.00"
+                    quantity: 2
+                    line_total: "3000.00"
+                created_at: 2026-12-01T05:00:00.000Z
+                updated_at: 2026-12-01T05:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-furniture.example/problems/unauthenticated
+                    title: Unauthorized
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-furniture.example/problems/forbidden
+                    title: Forbidden
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-furniture.example/problems/not-found
+                    title: Not found
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "409":
+          description: INVALID_TRANSITION or EMPTY_QUOTATION
+          content:
+            application/problem+json:
+              examples:
+                INVALID_TRANSITION:
+                  value:
+                    type: https://acme-furniture.example/problems/invalid-transition
+                    title: Conflict
+                    status: 409
+                    code: INVALID_TRANSITION
+                    message: This quotation cannot move to that status from where it is now.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+                EMPTY_QUOTATION:
+                  value:
+                    type: https://acme-furniture.example/problems/empty-quotation
+                    title: Conflict
+                    status: 409
+                    code: EMPTY_QUOTATION
+                    message: Add at least one product before this step.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      summary: Ask the sales director to approve a draft above ৳ 1,00,000
+      tags:
+        - Quotations
+  /api/v1/quotations/{id}/send:
+    post:
+      operationId: QuotationsController_send
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000041
+                deal_id: 01938f2e-0000-7000-8000-000000000031
+                version: 1
+                status: sent
+                total: "63000.00"
+                currency: BDT
+                needs_approval: false
+                approved_by: null
+                approved_at: null
+                return_note: null
+                sent_at: 2026-12-01T05:00:00.000Z
+                valid_until: 2026-12-16
+                accepted_at: null
+                rejected_at: null
+                rejection_reason: null
+                cancelled_at: null
+                revised_from_id: null
+                lines:
+                  - position: 1
+                    product_id: 01938f2e-0000-7000-8000-000000000021
+                    product_name: Three-seat sofa
+                    unit_price: "60000.00"
+                    quantity: 1
+                    line_total: "60000.00"
+                  - position: 2
+                    product_id: 01938f2e-0000-7000-8000-000000000022
+                    product_name: Cushion
+                    unit_price: "1500.00"
+                    quantity: 2
+                    line_total: "3000.00"
+                created_at: 2026-12-01T05:00:00.000Z
+                updated_at: 2026-12-01T05:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-furniture.example/problems/unauthenticated
+                    title: Unauthorized
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-furniture.example/problems/forbidden
+                    title: Forbidden
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-furniture.example/problems/not-found
+                    title: Not found
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "409":
+          description: INVALID_TRANSITION or APPROVAL_REQUIRED or EMPTY_QUOTATION
+          content:
+            application/problem+json:
+              examples:
+                INVALID_TRANSITION:
+                  value:
+                    type: https://acme-furniture.example/problems/invalid-transition
+                    title: Conflict
+                    status: 409
+                    code: INVALID_TRANSITION
+                    message: This quotation cannot move to that status from where it is now.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+                APPROVAL_REQUIRED:
+                  value:
+                    type: https://acme-furniture.example/problems/approval-required
+                    title: Conflict
+                    status: 409
+                    code: APPROVAL_REQUIRED
+                    message: This quotation is above ৳ 1,00,000 and needs the director's approval before it can be sent. Submit it for approval.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+                EMPTY_QUOTATION:
+                  value:
+                    type: https://acme-furniture.example/problems/empty-quotation
+                    title: Conflict
+                    status: 409
+                    code: EMPTY_QUOTATION
+                    message: Add at least one product before this step.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      summary: Send the quotation to the customer; it is valid for 15 days
+      tags:
+        - Quotations
+  /api/v1/quotations/{id}/accept:
+    post:
+      operationId: QuotationsController_accept
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000041
+                deal_id: 01938f2e-0000-7000-8000-000000000031
+                version: 1
+                status: accepted
+                total: "63000.00"
+                currency: BDT
+                needs_approval: false
+                approved_by: null
+                approved_at: null
+                return_note: null
+                sent_at: 2026-12-01T05:00:00.000Z
+                valid_until: 2026-12-16
+                accepted_at: 2026-12-01T05:00:00.000Z
+                rejected_at: null
+                rejection_reason: null
+                cancelled_at: null
+                revised_from_id: null
+                lines:
+                  - position: 1
+                    product_id: 01938f2e-0000-7000-8000-000000000021
+                    product_name: Three-seat sofa
+                    unit_price: "60000.00"
+                    quantity: 1
+                    line_total: "60000.00"
+                  - position: 2
+                    product_id: 01938f2e-0000-7000-8000-000000000022
+                    product_name: Cushion
+                    unit_price: "1500.00"
+                    quantity: 2
+                    line_total: "3000.00"
+                created_at: 2026-12-01T05:00:00.000Z
+                updated_at: 2026-12-01T05:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-furniture.example/problems/unauthenticated
+                    title: Unauthorized
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-furniture.example/problems/forbidden
+                    title: Forbidden
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-furniture.example/problems/not-found
+                    title: Not found
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "409":
+          description: INVALID_TRANSITION or QUOTATION_EXPIRED or DEAL_CLOSED
+          content:
+            application/problem+json:
+              examples:
+                INVALID_TRANSITION:
+                  value:
+                    type: https://acme-furniture.example/problems/invalid-transition
+                    title: Conflict
+                    status: 409
+                    code: INVALID_TRANSITION
+                    message: This quotation cannot move to that status from where it is now.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+                QUOTATION_EXPIRED:
+                  value:
+                    type: https://acme-furniture.example/problems/quotation-expired
+                    title: Conflict
+                    status: 409
+                    code: QUOTATION_EXPIRED
+                    message: This quotation is more than 15 days old and has expired. Make a new version.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+                DEAL_CLOSED:
+                  value:
+                    type: https://acme-furniture.example/problems/deal-closed
+                    title: Conflict
+                    status: 409
+                    code: DEAL_CLOSED
+                    message: This deal is already won or lost and cannot change.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      summary: "Record that the customer accepted: the deal becomes Won and other open versions are cancelled"
+      tags:
+        - Quotations
+  /api/v1/quotations/{id}/reject:
+    post:
+      operationId: QuotationsController_reject
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RejectDto"
+            examples:
+              example:
+                value:
+                  reason: Too costly
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000041
+                deal_id: 01938f2e-0000-7000-8000-000000000031
+                version: 1
+                status: rejected
+                total: "63000.00"
+                currency: BDT
+                needs_approval: false
+                approved_by: null
+                approved_at: null
+                return_note: null
+                sent_at: 2026-12-01T05:00:00.000Z
+                valid_until: 2026-12-16
+                accepted_at: null
+                rejected_at: null
+                rejection_reason: Too costly
+                cancelled_at: null
+                revised_from_id: null
+                lines:
+                  - position: 1
+                    product_id: 01938f2e-0000-7000-8000-000000000021
+                    product_name: Three-seat sofa
+                    unit_price: "60000.00"
+                    quantity: 1
+                    line_total: "60000.00"
+                  - position: 2
+                    product_id: 01938f2e-0000-7000-8000-000000000022
+                    product_name: Cushion
+                    unit_price: "1500.00"
+                    quantity: 2
+                    line_total: "3000.00"
+                created_at: 2026-12-01T05:00:00.000Z
+                updated_at: 2026-12-01T05:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-furniture.example/problems/unauthenticated
+                    title: Unauthorized
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-furniture.example/problems/forbidden
+                    title: Forbidden
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-furniture.example/problems/not-found
+                    title: Not found
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "409":
+          description: INVALID_TRANSITION
+          content:
+            application/problem+json:
+              examples:
+                INVALID_TRANSITION:
+                  value:
+                    type: https://acme-furniture.example/problems/invalid-transition
+                    title: Conflict
+                    status: 409
+                    code: INVALID_TRANSITION
+                    message: This quotation cannot move to that status from where it is now.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      summary: Record that the customer rejected the quotation
+      tags:
+        - Quotations
+  /api/v1/approvals:
+    get:
+      operationId: ApprovalsController_queue
+      parameters:
+        - name: page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            example: 1
+            type: number
+        - name: per_page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            maximum: 100
+            default: 20
+            example: 20
+            type: number
+        - name: sort
+          required: false
+          in: query
+          description: Field to sort by; prefix with - for descending.
+          schema:
+            example: -created_at
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                data:
+                  - quotation_id: 01938f2e-0000-7000-8000-000000000041
+                    version: 1
+                    total: "120000.00"
+                    currency: BDT
+                    deal:
+                      id: 01938f2e-0000-7000-8000-000000000031
+                      title: Sofa set for new flat
+                    customer_name: Mr Hasan
+                    salesperson_name: Tanvir Ahmed
+                    submitted_at: 2026-12-01T05:00:00.000Z
+                meta:
+                  page: 1
+                  per_page: 20
+                  total: 1
+                  total_pages: 1
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-furniture.example/problems/unauthenticated
+                    title: Unauthorized
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-furniture.example/problems/forbidden
+                    title: Forbidden
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      summary: Quotations waiting for the director, oldest first
+      tags:
+        - Approvals
+  /api/v1/quotations/{id}/approve:
+    post:
+      operationId: ApprovalsController_approve
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000041
+                deal_id: 01938f2e-0000-7000-8000-000000000031
+                version: 1
+                status: approved
+                total: "120000.00"
+                currency: BDT
+                needs_approval: true
+                approved_by: 01938f2e-0000-7000-8000-000000000001
+                approved_at: 2026-12-01T05:00:00.000Z
+                return_note: null
+                sent_at: null
+                valid_until: null
+                accepted_at: null
+                rejected_at: null
+                rejection_reason: null
+                cancelled_at: null
+                revised_from_id: null
+                lines:
+                  - position: 1
+                    product_id: 01938f2e-0000-7000-8000-000000000021
+                    product_name: Three-seat sofa
+                    unit_price: "60000.00"
+                    quantity: 1
+                    line_total: "60000.00"
+                  - position: 2
+                    product_id: 01938f2e-0000-7000-8000-000000000022
+                    product_name: Cushion
+                    unit_price: "1500.00"
+                    quantity: 2
+                    line_total: "3000.00"
+                created_at: 2026-12-01T05:00:00.000Z
+                updated_at: 2026-12-01T05:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-furniture.example/problems/unauthenticated
+                    title: Unauthorized
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-furniture.example/problems/forbidden
+                    title: Forbidden
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-furniture.example/problems/not-found
+                    title: Not found
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "409":
+          description: INVALID_TRANSITION
+          content:
+            application/problem+json:
+              examples:
+                INVALID_TRANSITION:
+                  value:
+                    type: https://acme-furniture.example/problems/invalid-transition
+                    title: Conflict
+                    status: 409
+                    code: INVALID_TRANSITION
+                    message: This quotation cannot move to that status from where it is now.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      summary: Approve a quotation above ৳ 1,00,000 so it can be sent
+      tags:
+        - Approvals
+  /api/v1/quotations/{id}/return:
+    post:
+      operationId: ApprovalsController_returnToDraft
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReturnDto"
+            examples:
+              example:
+                value:
+                  note: Check the dining table price
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000041
+                deal_id: 01938f2e-0000-7000-8000-000000000031
+                version: 1
+                status: draft
+                total: "120000.00"
+                currency: BDT
+                needs_approval: true
+                approved_by: null
+                approved_at: null
+                return_note: Check the dining table price
+                sent_at: null
+                valid_until: null
+                accepted_at: null
+                rejected_at: null
+                rejection_reason: null
+                cancelled_at: null
+                revised_from_id: null
+                lines:
+                  - position: 1
+                    product_id: 01938f2e-0000-7000-8000-000000000021
+                    product_name: Three-seat sofa
+                    unit_price: "60000.00"
+                    quantity: 1
+                    line_total: "60000.00"
+                  - position: 2
+                    product_id: 01938f2e-0000-7000-8000-000000000022
+                    product_name: Cushion
+                    unit_price: "1500.00"
+                    quantity: 2
+                    line_total: "3000.00"
+                created_at: 2026-12-01T05:00:00.000Z
+                updated_at: 2026-12-01T05:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-furniture.example/problems/unauthenticated
+                    title: Unauthorized
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-furniture.example/problems/forbidden
+                    title: Forbidden
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-furniture.example/problems/not-found
+                    title: Not found
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "409":
+          description: INVALID_TRANSITION
+          content:
+            application/problem+json:
+              examples:
+                INVALID_TRANSITION:
+                  value:
+                    type: https://acme-furniture.example/problems/invalid-transition
+                    title: Conflict
+                    status: 409
+                    code: INVALID_TRANSITION
+                    message: This quotation cannot move to that status from where it is now.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-furniture.example/problems/validation-failed
+                    title: Unprocessable content
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: note
+                        code: TOO_SHORT
+                        message: This value is too short.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      summary: Send a quotation back to the salesperson as a draft, with a note
+      tags:
+        - Approvals
+  /api/v1/reports/monthly:
+    get:
+      operationId: ReportsController_monthly
+      parameters:
+        - name: month
+          required: false
+          in: query
+          description: Dhaka calendar month; defaults to the current one
+          schema:
+            example: 2026-12
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                month: 2026-12
+                deals_won: 7
+                won_total: "420000.00"
+                currency: BDT
+                quotations_sent: 18
+                quotations_accepted: 7
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-furniture.example/problems/unauthenticated
+                    title: Unauthorized
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-furniture.example/problems/forbidden
+                    title: Forbidden
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-furniture.example/problems/validation-failed
+                    title: Unprocessable content
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: month
+                        code: INVALID
+                        message: This value is not valid.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      summary: Deals won, their total, and accepted of sent quotations in a Dhaka month
+      tags:
+        - Reports
+info:
+  title: Acme Furniture quotations API
+  description: "REST API for salespeople and the sales director: customers, price list, deals, versioned quotations, director approval above ৳ 1,00,000, 15-day validity, monthly numbers and change history. Errors are application/problem+json with a stable code. Amounts are decimal strings in BDT. Dates are Asia/Dhaka calendar dates; timestamps are UTC (ISO 8601 with Z)."
+  version: 1.0.0
+  contact:
+    name: Acme Furniture sales tools
+    url: https://acme-furniture.example
+    email: sales-tools@acme-furniture.example
+  license:
+    name: Proprietary
+    url: https://acme-furniture.example/licence
+tags: []
+servers:
+  - url: /
+    description: The API this document is served from
+components:
+  securitySchemes:
+    bearer:
+      scheme: bearer
+      bearerFormat: JWT
+      type: http
+  schemas:
+    LoginDto:
+      type: object
+      properties:
+        email:
+          type: string
+          example: tanvir@acme-furniture.example
+        password:
+          type: string
+          example: a-long-pass-phrase
+      required:
+        - email
+        - password
+    RefreshDto:
+      type: object
+      properties:
+        refresh_token:
+          type: string
+          example: k3Jd9x...opaque-refresh-token
+      required:
+        - refresh_token
+    CreateCustomerDto:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Mr Hasan
+          maxLength: 120
+        name_bn:
+          type: string
+          example: মোঃ হাসান
+          maxLength: 120
+        phone:
+          type: string
+          example: "+8801711000000"
+        email:
+          type: string
+          example: hasan@example.com
+      required:
+        - name
+        - phone
+    UpdateCustomerDto:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Mr Hasan
+          maxLength: 120
+        name_bn:
+          type: string
+          example: মোঃ হাসান
+          maxLength: 120
+        phone:
+          type: string
+          example: "+8801711000000"
+        email:
+          type: string
+          example: hasan@example.com
+    CreateProductDto:
+      type: object
+      properties:
+        sku:
+          type: string
+          example: SOF-001
+          description: Letters, digits and dashes
+        name:
+          type: string
+          example: Three-seat sofa
+          maxLength: 120
+        name_bn:
+          type: string
+          example: তিন আসনের সোফা
+          maxLength: 120
+        unit_price:
+          type: string
+          example: "60000.00"
+          description: Taka, as a decimal string with at most two decimals
+      required:
+        - sku
+        - name
+        - unit_price
+    UpdateProductDto:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Three-seat sofa
+          maxLength: 120
+        name_bn:
+          type: string
+          example: তিন আসনের সোফা
+          maxLength: 120
+        unit_price:
+          type: string
+          example: "65000.00"
+        is_active:
+          type: boolean
+          example: true
+          description: false stops the product being added to new quotations
+    CreateDealDto:
+      type: object
+      properties:
+        customer_id:
+          type: string
+          example: 01938f2e-0000-7000-8000-000000000011
+        title:
+          type: string
+          example: Sofa set for new flat
+          maxLength: 160
+        expected_amount:
+          type: string
+          example: "80000.00"
+          description: Taka, as a decimal string
+      required:
+        - customer_id
+        - title
+        - expected_amount
+    UpdateDealDto:
+      type: object
+      properties:
+        title:
+          type: string
+          example: Sofa set and cushions
+          maxLength: 160
+        expected_amount:
+          type: string
+          example: "90000.00"
+        stage:
+          type: string
+          enum:
+            - new
+            - qualified
+            - proposal
+            - won
+          example: qualified
+          description: Won is set only by accepting a quotation
+    LoseDealDto:
+      type: object
+      properties:
+        reason:
+          type: string
+          example: Bought from another shop
+          minLength: 3
+          maxLength: 500
+      required:
+        - reason
+    LineDto:
+      type: object
+      properties:
+        product_id:
+          type: string
+          example: 01938f2e-0000-7000-8000-000000000021
+        quantity:
+          type: number
+          example: 1
+          minimum: 1
+          maximum: 9999
+      required:
+        - product_id
+        - quantity
+    CreateQuotationDto:
+      type: object
+      properties:
+        lines:
+          description: May be empty; lines can be added while the quotation is a draft
+          type: array
+          items:
+            $ref: "#/components/schemas/LineDto"
+    LinesDto:
+      type: object
+      properties:
+        lines:
+          description: Products from the price list with quantities; prices come from the price list
+          type: array
+          items:
+            $ref: "#/components/schemas/LineDto"
+      required:
+        - lines
+    RejectDto:
+      type: object
+      properties:
+        reason:
+          type: string
+          example: Too costly
+          maxLength: 500
+    ReturnDto:
+      type: object
+      properties:
+        note:
+          type: string
+          example: Check the dining table price
+          minLength: 3
+          maxLength: 500
+      required:
+        - note
+security:
+  - bearer: []
