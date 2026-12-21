@@ -5,7 +5,7 @@
   "description": "Acme Furniture quotation tool: browser tests",
   "license": "UNLICENSED",
   "engines": {
-    "node": ">=22"
+    "node": ">=20.19"
   },
   "scripts": {
     "test": "playwright test --trace off",

@@ -5,7 +5,7 @@
   "description": "Acme Furniture quotation tool: REST API",
   "license": "UNLICENSED",
   "engines": {
-    "node": ">=22"
+    "node": ">=20.19"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
@@ -16,9 +16,9 @@
     "db:migrate": "node dist/database/migrate.js",
     "db:seed": "node dist/database/seed-cli.js",
     "openapi:export": "npm run build && node dist/openapi/export-cli.js",
-    "test": "node --experimental-vm-modules --disable-warning=ExperimentalWarning node_modules/jest/bin/jest.js --coverage",
-    "test:unit": "node --experimental-vm-modules --disable-warning=ExperimentalWarning node_modules/jest/bin/jest.js --selectProjects unit",
-    "test:api": "node --experimental-vm-modules --disable-warning=ExperimentalWarning node_modules/jest/bin/jest.js --selectProjects api",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage",
+    "test:unit": "node --experimental-vm-modules node_modules/jest/bin/jest.js --selectProjects unit",
+    "test:api": "node --experimental-vm-modules node_modules/jest/bin/jest.js --selectProjects api",
     "lint": "eslint . --max-warnings 0 && prettier --check . && tsc --noEmit -p tsconfig.json && jscpd",
     "format": "prettier --write ."
   },

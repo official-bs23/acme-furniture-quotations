@@ -6,7 +6,7 @@ The repository has three parts: `api/` (NestJS 11, Drizzle ORM, PostgreSQL 17), 
 
 ## Setup
 
-You need Node.js 22 and, to run the whole system, Docker.
+You need Node.js 20.19 or newer (22 recommended, see `.nvmrc`) and, to run the whole system, Docker.
 
 ```sh
 git clone https://github.com/official-bs23/acme-furniture-quotations.git
