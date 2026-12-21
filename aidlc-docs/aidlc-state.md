@@ -4,7 +4,7 @@
 - **Project**: Quotations (CRM module, project-3) for Acme Furniture
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-21T12:10:00Z
-- **Current Stage**: INCEPTION - Application Design (design generated; awaiting approval)
+- **Current Stage**: CONSTRUCTION - Code Generation (plan issued; awaiting approval)
 
 ## Workspace State
 - **Existing Code**: No (only the starter, AI-DLC rules in `.aidlc/` and BMAD tooling in `_bmad/`)
@@ -30,8 +30,13 @@
 - [x] Requirements Analysis (approved 2026-12-21)
 - [x] User Stories (approved 2026-12-21)
 - [x] Workflow Planning (approved 2026-12-21)
-- [ ] Application Design (answers confirmed; design generated; awaiting approval)
+- [x] Application Design (approved 2026-12-21)
 - [x] Units Generation (skipped: parts defined in Application Design)
 
 ### 🟢 CONSTRUCTION PHASE
-- [ ] Not started (code starts only after plan and design are approved)
+- [x] Functional Design (skipped)
+- [x] NFR Requirements (skipped)
+- [x] NFR Design (skipped)
+- [x] Infrastructure Design (skipped)
+- [ ] Code Generation (plan issued; awaiting approval)
+- [ ] Build and Test

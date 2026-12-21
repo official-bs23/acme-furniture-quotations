@@ -77,7 +77,7 @@ Text alternative: Workspace Detection, Requirements Analysis and User Stories ar
 - [x] Requirements Analysis (COMPLETED)
 - [x] User Stories (COMPLETED)
 - [x] Execution Plan (COMPLETED)
-- [ ] Application Design - EXECUTE
+- [x] Application Design - EXECUTE (COMPLETED)
   - **Rationale**: 9 API modules and the web screens with responsibilities, methods and dependencies to define; the module rules also require the architecture diagram and the ERD in `inception/application-design/` before code.
 - [x] Units Generation - SKIP
   - **Rationale**: The three parts (api, web, e2e) are fixed by the requirements and are defined with their boundaries in Application Design; they are built in one sequence, so no separate unit breakdown is needed.
