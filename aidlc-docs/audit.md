@@ -201,3 +201,11 @@
 **Context**: CONSTRUCTION - Code Generation approval gate.
 
 ---
+
+## Build and Test - Node 20 report
+**Timestamp**: 2026-12-21T14:15:21Z
+**User Input**: "On 2nd commands I have got lots of error, can you verify!" then "node -v v20.19.3"
+**AI Response**: "Cause: the API test scripts used --disable-warning (Node 22 only) and vitest 5, jsdom 31, stylelint 18, html-validate 11 and Redocly 2.89+ need Node 22. Fixed so the project runs on Node 20.19 and newer: dropped the flag, moved those tools to Node 20 compatible versions, set engines >=20.19 and added .nvmrc (22). A fresh clone on Node 20.19.3 passes make install, make test and make lint."
+**Context**: CONSTRUCTION - Build and Test, fix after the user's local run.
+
+---

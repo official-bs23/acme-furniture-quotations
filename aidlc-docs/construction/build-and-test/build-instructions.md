@@ -4,7 +4,7 @@ BMAD agent: Dev
 
 ## Prerequisites
 
-- Node.js 22 and npm 10
+- Node.js 20.19 or newer (22 recommended, `.nvmrc`) and npm 10
 - Docker with Compose v2, only to run the whole system (`docker compose up --build`)
 - No database server and no `.env` file are needed to build or test
 

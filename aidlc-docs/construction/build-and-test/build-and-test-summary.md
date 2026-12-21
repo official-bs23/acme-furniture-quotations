@@ -6,7 +6,7 @@ BMAD agent: Dev
 
 - **Build tools:** TypeScript compiler for the API (`api/dist/`), Vite for the screens (`web/dist/`)
 - **Build status:** success
-- **Fresh clone check (21 December 2026):** on a new clone with no `.env`, no Docker and no database server, `make install && make test` passed in about 41 seconds, and `make lint` passed
+- **Fresh clone check (21 December 2026):** on a new clone with no `.env`, no Docker and no database server, `make install && make test` passed in about 41 seconds, and `make lint` passed. The same check passed again with Node 20.19.3 after the user's Mac (Node 20) showed errors: the test scripts used a Node 22-only flag and some web tools needed Node 22.
 - **Containers:** `docker compose config` is valid; the image start command (migrate, seed, start) was run against a local PostgreSQL 16 server and answered health, sign-in, approvals and monthly numbers. A full `docker compose up --build` still needs a run on a machine with a Docker daemon.
 
 ## Test execution summary
