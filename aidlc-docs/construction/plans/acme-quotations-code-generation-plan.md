@@ -29,9 +29,9 @@ This plan is the single source of truth for Code Generation. Application code go
 - [x] Step 13: API tests: every endpoint with good and bad input; every acceptance criterion by its test name; 403 and 404 checks on every resource; errors and log redaction (all stories, P3)
 - [x] Step 14: Seed data: 1 director, 3 salespeople, 8 customers (some Bangla names), 12 products, deals in every stage, quotations in every status (one large awaiting approval, one close to expiry), dates relative to the seed day; all invented
 - [x] Step 15: OpenAPI: decorators with examples, Swagger UI, export to `docs/api/openapi.yaml` with servers and `security: []` on public operations, sync test, Redocly lint clean
-- [ ] Step 16: Web: Vite React TypeScript app, ESLint, stylelint, html-validate, Vitest with 65% thresholds; API client, auth context, routing, shared components (P4)
-- [ ] Step 17: Web pages: sign in, deals, deal detail with versions and history, quotation editor, approvals, monthly numbers, price list; tests per page (P4)
-- [ ] Step 18: Browser tests: Playwright config whose webServer starts the API on PGlite with seed data and a fixed clock and the built web app; four main flows (P4)
+- [x] Step 16: Web: Vite React TypeScript app, ESLint, stylelint, html-validate, Vitest with 65% thresholds; API client, auth context, routing, shared components (P4)
+- [x] Step 17: Web pages: sign in, deals, deal detail with versions and history, quotation editor, approvals, monthly numbers, price list; tests per page (P4)
+- [x] Step 18: Browser tests: Playwright config whose webServer starts the API on PGlite with seed data and a fixed clock and the built web app; four main flows (P4)
 - [ ] Step 19: Deployment: multi-stage non-root `Dockerfile` and `.dockerignore` in `api/` and `web/` (hadolint clean), `docker-compose.yml` (db, api, web) with health checks and defaults so no `.env` is needed, yamllint clean
 - [ ] Step 20: Documentation: `README.md` (Setup, Usage, Test with exact commands, 150+ words), `SUBMISSION.md` with parts, code summary in `aidlc-docs/construction/acme-quotations/code/code-summary.md`
 - [ ] Step 21: Quality pass on a fresh clone with no `.env`: `make install && make test && make lint`; coverage API 80%+ and web 65%+; duplication under 5%; `npm audit` clean in each part; secret scan of the full history
