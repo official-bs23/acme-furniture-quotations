@@ -14,7 +14,7 @@ This plan is the single source of truth for Code Generation. Application code go
 
 ## Steps
 
-- [ ] Step 1: Root and api structure: root `Makefile` (install, test, lint), `.env.example`, api `package.json` and lock file, strict `tsconfig`, ESLint (max warnings 0, complexity 15), Prettier, Jest with 80% thresholds and unit and API projects, jscpd, config validation with defaults
+- [x] Step 1: Root and api structure: root `Makefile` (install, test, lint), `.env.example`, api `package.json` and lock file, strict `tsconfig`, ESLint (max warnings 0, complexity 15), Prettier, Jest with 80% thresholds and unit and API projects, jscpd, config validation with defaults
 - [x] Step 2: Common building blocks: `Clock` (Dhaka date and month range), money helpers, problem+json filter, validation pipe, paging, request id, redacted logging, NFC helper; unit and property-based tests (PBT-02 round-trip for money, PBT-03 invariants for dates)
 - [x] Step 3: Database: Drizzle schema for 8 tables with CHECK constraints and indexes, audit append-only trigger, first migration, PostgreSQL and PGlite connection, transaction helper
 - [x] Step 4: Auth: login, refresh rotation with family revoke, logout, me; argon2id; JWT and role guards; caller context; sign-in rate limit (P1)
@@ -32,6 +32,6 @@ This plan is the single source of truth for Code Generation. Application code go
 - [x] Step 16: Web: Vite React TypeScript app, ESLint, stylelint, html-validate, Vitest with 65% thresholds; API client, auth context, routing, shared components (P4)
 - [x] Step 17: Web pages: sign in, deals, deal detail with versions and history, quotation editor, approvals, monthly numbers, price list; tests per page (P4)
 - [x] Step 18: Browser tests: Playwright config whose webServer starts the API on PGlite with seed data and a fixed clock and the built web app; four main flows (P4)
-- [ ] Step 19: Deployment: multi-stage non-root `Dockerfile` and `.dockerignore` in `api/` and `web/` (hadolint clean), `docker-compose.yml` (db, api, web) with health checks and defaults so no `.env` is needed, yamllint clean
-- [ ] Step 20: Documentation: `README.md` (Setup, Usage, Test with exact commands, 150+ words), `SUBMISSION.md` with parts, code summary in `aidlc-docs/construction/acme-quotations/code/code-summary.md`
+- [x] Step 19: Deployment: multi-stage non-root `Dockerfile` and `.dockerignore` in `api/` and `web/` (hadolint clean), `docker-compose.yml` (db, api, web) with health checks and defaults so no `.env` is needed, yamllint clean
+- [x] Step 20: Documentation: `README.md` (Setup, Usage, Test with exact commands, 150+ words), `SUBMISSION.md` with parts, code summary in `aidlc-docs/construction/acme-quotations/code/code-summary.md`
 - [ ] Step 21: Quality pass on a fresh clone with no `.env`: `make install && make test && make lint`; coverage API 80%+ and web 65%+; duplication under 5%; `npm audit` clean in each part; secret scan of the full history
