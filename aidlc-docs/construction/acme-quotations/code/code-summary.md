@@ -25,7 +25,7 @@ Code generation for the single unit `acme-quotations`, following `aidlc-docs/con
 
 ## Tests
 
-- API: 84 tests in 10 suites. 3 unit suites (with fast-check property tests for money round-trips, 15-day validity, Dhaka month ranges and totals) and 7 API suites on a real PostgreSQL engine (PGlite) with the real migrations. Coverage: 96% lines, 87% branches, 92% functions, 95% statements (threshold 80%).
+- API: 88 tests in 11 suites. 4 unit suites (with fast-check property tests for money round-trips, 15-day validity, Dhaka month ranges and totals) and 7 API suites on a real PostgreSQL engine (PGlite) with the real migrations. Coverage: 96% lines, 87% branches, 92% functions, 95% statements (threshold 80%).
 - Screens: 18 Vitest and Testing Library tests. Coverage: 99% lines, 92% branches (threshold 65%).
 - Browser: 5 Playwright tests for the main flows and keyboard access.
 - Every one of the 71 acceptance criteria in `stories.md` has a test with exactly its name.
