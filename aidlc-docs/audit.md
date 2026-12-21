@@ -209,3 +209,35 @@
 **Context**: CONSTRUCTION - Build and Test, fix after the user's local run.
 
 ---
+
+## Build and Test - test timeouts on the owner's Mac
+**Timestamp**: 2026-12-21T14:30:00Z
+**User Input**: "(pasted make test output: 68 API tests failed with 'Exceeded timeout of 5000 ms for a hook' in beforeAll)"
+**AI Response**: "Cause: each API suite starts an in-memory PostgreSQL and hashes passwords, which took longer than Jest's 5 s default on that machine. Set testTimeout 60000 and maxWorkers 50% in api/jest.config.js. Reproduced on one CPU with a cold cache; all 88 tests pass after the fix."
+**Context**: CONSTRUCTION - Build and Test, fix after the user's local run.
+
+---
+
+## Build and Test - docker compose on the owner's Mac
+**Timestamp**: 2026-12-21T16:33:50Z
+**User Input**: "(pasted docker compose up --build output ending in 'Bind for 0.0.0.0:3000 failed: port is already allocated')"
+**AI Response**: "The images built and the database started; port 3000 was taken by another program on the machine. Made the host ports configurable with API_HOST_PORT and WEB_HOST_PORT (defaults 3000 and 8080), documented in README and .env.example."
+**Context**: CONSTRUCTION - Build and Test.
+
+---
+
+## Build and Test - screens reviewed
+**Timestamp**: 2026-12-21T16:51:37Z
+**User Input**: "I checked, it's running. Although I didn't like the very ordinary UI!" then chose "Polish the look"
+**AI Response**: "Restyled the screens (branded header, card tables, colour-coded status badges, two-column forms, sign-in card, stat cards, history timeline). Styling and class names only; 18 web tests, 5 Playwright tests and lint pass."
+**Context**: CONSTRUCTION - Build and Test.
+
+---
+
+## Code Generation and Build and Test - Approval Response
+**Timestamp**: 2026-12-21T17:00:03Z
+**User Input**: "approve"
+**AI Response**: "Code Generation and Build and Test approved and marked complete in aidlc-state.md. CONSTRUCTION phase complete."
+**Context**: CONSTRUCTION complete.
+
+---

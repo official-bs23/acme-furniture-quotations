@@ -4,7 +4,7 @@
 - **Project**: Quotations (CRM module, project-3) for Acme Furniture
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-21T12:10:00Z
-- **Current Stage**: CONSTRUCTION - Code Generation complete, awaiting approval (Build and Test results prepared)
+- **Current Stage**: CONSTRUCTION complete (Code Generation and Build and Test approved 2026-12-21). Next: Operations (placeholder)
 
 ## Workspace State
 - **Existing Code**: No (only the starter, AI-DLC rules in `.aidlc/` and BMAD tooling in `_bmad/`)
@@ -38,5 +38,5 @@
 - [x] NFR Requirements (skipped)
 - [x] NFR Design (skipped)
 - [x] Infrastructure Design (skipped)
-- [ ] Code Generation (all 21 plan steps done; awaiting approval)
-- [ ] Build and Test (instructions and summary prepared in construction/build-and-test/; awaiting approval)
+- [x] Code Generation (approved 2026-12-21)
+- [x] Build and Test (approved 2026-12-21)
