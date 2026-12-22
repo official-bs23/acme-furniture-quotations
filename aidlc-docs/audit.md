@@ -241,3 +241,11 @@
 **Context**: CONSTRUCTION complete.
 
 ---
+
+## Documents - Excel Copies
+**Timestamp**: 2026-12-22T05:46:49Z
+**User Input**: "add the CRM Excel files"
+**AI Response**: "Added Excel copies of the BRD, PRD, SRS, personas, epics, stories and QA checkpoints in aidlc-docs/, generated from the markdown files. The markdown files are unchanged."
+**Context**: After CONSTRUCTION; the module rules ask for both formats.
+
+---
